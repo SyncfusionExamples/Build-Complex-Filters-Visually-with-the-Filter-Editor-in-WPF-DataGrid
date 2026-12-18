@@ -1,0 +1,75 @@
+﻿<Window x:Class="WPF_FilterEditor_Demo.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:syncfusion="http://schemas.syncfusion.com/wpf"
+        xmlns:filter="clr-namespace:Syncfusion.Data.FilterEditor;assembly=Syncfusion.Data.WPF" 
+        xmlns:local="clr-namespace:WPF_FilterEditor_Demo"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="MainWindow" Height="600" Width="800">
+    <Window.Resources>
+        <Style x:Key="PanelStyle" TargetType="filter:FilterEditorPanel">
+            <Setter Property="ShowRecentFilters" Value="True"/>
+        </Style>
+    </Window.Resources>
+    
+    <DockPanel Margin="8">
+        <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,8">
+            <CheckBox x:Name="enableEditor" Content="Enable Filter Editor" IsChecked="True"
+                      VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <TextBlock Text="Panel position:" VerticalAlignment="Center" Margin="0,0,6,0"/>
+            <ComboBox x:Name="panelPosition" Width="90" Margin="0,0,16,0" SelectedIndex="0"
+                      SelectionChanged="OnPanelPositionChanged">
+                <ComboBoxItem Content="Top"/>
+                <ComboBoxItem Content="Bottom"/>
+                <ComboBoxItem Content="None"/>
+            </ComboBox>           
+            <Button Content="Clear filters" Padding="8,2" Click="OnClearFilters"/>
+        </StackPanel>
+
+        <syncfusion:SfDataGrid x:Name="dataGrid"
+                               AllowFiltering="True"
+                               EnableFilterEditor="{Binding IsChecked, ElementName=enableEditor}"
+                               FilterPanelPosition="Top"
+                               FilterPanelStyle="{StaticResource PanelStyle}"
+                               AutoGenerateColumns="False"
+                               ColumnSizer="Star">
+            <syncfusion:SfDataGrid.Columns>
+                <syncfusion:GridNumericColumn MappingName="Id" HeaderText="Id" NumberDecimalDigits="0"/>
+                <syncfusion:GridTextColumn MappingName="Name"/>
+                <syncfusion:GridTextColumn MappingName="Title"/>
+                <syncfusion:GridTextColumn MappingName="Department"/>
+                <syncfusion:GridTextColumn MappingName="Country"/>
+                <syncfusion:GridNumericColumn MappingName="Salary" NumberDecimalDigits="0"/>
+                <syncfusion:GridNumericColumn MappingName="Experience" NumberDecimalDigits="0"/>
+                <syncfusion:GridDateTimeColumn MappingName="JoinDate" Pattern="ShortDate"/>
+                <syncfusion:GridCheckBoxColumn MappingName="IsRemote" HeaderText="Remote"/>
+            </syncfusion:SfDataGrid.Columns>
+        </syncfusion:SfDataGrid>
+    </DockPanel>
+    
+    <!--Standalone FilterEditorPanel and SfFilterEditor can be used to create a custom filter editor UI. The following code snippet demonstrates how to use the FilterEditorPanel and SfFilterEditor controls in a Grid layout.-->
+
+    <!--<Grid xmlns:filter="clr-namespace:Syncfusion.Data.FilterEditor;assembly=Syncfusion.Data.WPF">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="360"/>
+        </Grid.ColumnDefinitions>
+
+        <syncfusion:SfDataGrid x:Name="dataGrid"
+                           Grid.Column="0"
+                           AllowFiltering="True"
+                           FilterPanelPosition="None"
+                           ItemsSource="{Binding Employees}" />
+
+        <DockPanel Grid.Column="1" Margin="8,0,0,0">
+            <filter:FilterEditorPanel DockPanel.Dock="Top"
+                                  ShowRecentFilters="True"
+                                  FilteringContext="{Binding FilteringContext, ElementName=dataGrid}"/>
+            <filter:SfFilterEditor FilteringContext="{Binding FilteringContext, ElementName=dataGrid}"/>
+        </DockPanel>
+    </Grid>-->
+
+</Window>
